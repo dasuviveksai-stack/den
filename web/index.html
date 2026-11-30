@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Den</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="start" class="start">
+    <h1>Den</h1>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <label for="name">Your name</label>
+    <input id="name" maxlength="24" autocomplete="off" spellcheck="false">
+
+    <section aria-labelledby="join-title">
+      <h2 id="join-title">Join a room</h2>
+      <form id="join-form" autocomplete="off">
+        <label for="code">Room code</label>
+        <input id="code" class="mono" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button>Ask to join</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="create-title">
+      <h2 id="create-title">Open a new room</h2>
+      <p>You'll get a code to send to your friends. The room closes when you leave or refresh the page.</p>
+      <button id="create" type="button">Open a room</button>
+    </section>
+
+    <p class="fine">Messages aren't saved. They're gone when you close or refresh this page.</p>
+  </main>
+
+  <main id="waiting" class="start" hidden>
+    <h1 id="waiting-title" tabindex="-1">Connecting…</h1>
+    <div id="check" hidden>
+      <p>The host has to let you in. Call or text them another way, and check that they see these same characters next to your name:</p>
+      <p id="check-code" class="check mono"></p>
+      <p>If they don't match, cancel and ask for a new code.</p>
+    </div>
+    <button id="cancel" type="button">Cancel</button>
+  </main>
+
+  <div id="room" class="room" hidden>
+    <header class="bar">
+      <button id="people-toggle" type="button" aria-expanded="false" aria-controls="people">People</button>
+      <h1>Den</h1>
+      <p id="status" role="status"></p>
+      <button id="call-join" type="button">Join call</button>
+      <button id="leave" type="button" class="danger">Leave room</button>
+    </header>
+
+    <aside id="people" class="people" aria-label="People">
+      <section id="code-section" hidden>
+        <h2>Room code</h2>
+        <p id="room-code" class="mono"></p>
+        <button id="copy" type="button">Copy code</button>
+      </section>
+      <section id="requests-section" aria-live="polite" hidden>
+        <h2>Asking to join</h2>
+        <p class="fine">Before letting someone in, check with them another way that they see the same characters.</p>
+        <ul id="requests"></ul>
+      </section>
+      <section>
+        <h2>In this room</h2>
+        <ul id="members"></ul>
+      </section>
+    </aside>
+
+    <main class="conversation">
+      <section id="call" class="call" aria-label="Call" hidden>
+        <div id="tiles" class="tiles"></div>
+        <div class="controls">
+          <button id="mute" type="button" aria-pressed="false">Mute</button>
+          <button id="camera" type="button" aria-pressed="false">Turn camera on</button>
+          <button id="call-leave" type="button" class="danger">Leave call</button>
+        </div>
+      </section>
+      <p id="warning" class="notice" role="alert" hidden></p>
+      <ol id="log" class="log" role="log" aria-label="Messages" tabindex="0"></ol>
+      <form id="chat-form" class="write">
+        <label for="text" class="hidden-label">Message</label>
+        <textarea id="text" rows="2" maxlength="4000" placeholder="Write a message"></textarea>
+        <button>Send</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
